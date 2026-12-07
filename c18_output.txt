@@ -1,0 +1,90 @@
+five-predictor layer: 187,155 variants, 13,599 genes
+twelve-predictor layer: 175,148 variants, 12,985 genes
+
+=== A. PP3/BP4 evidence (five-predictor layer)
+  REVEL: PP3 {1: 0.644, 2: 0.773, 3: 0.932}  BP4 {1: 0.29, 2: 0.183, 3: 0.016, 4: 0.003}  (Pejaver et al. 2022, AJHG 109:2163, Table 2)
+  AlphaMissense: PP3 {1: 0.792, 2: 0.906, 3: 0.99}  BP4 {1: 0.169, 2: 0.099}  (Bergquist et al. 2025, Genet Med (ClinGen calibration of additional tools))
+  pooled likelihood ratios in this benchmark (benign criteria: LR = B/LB share / P/LP share):
+    predictor       criterion  threshold  P/LP_meeting_%  B/LB_meeting_%      LR  LR_required
+        REVEL  PP3_Supporting      0.644          80.707           3.502  23.047         2.08
+        REVEL    PP3_Moderate      0.773          68.042           1.507  45.138         4.33
+        REVEL      PP3_Strong      0.932          31.587           0.173 182.574        18.70
+        REVEL  BP4_Supporting      0.290           4.120          80.873  19.630         2.08
+        REVEL    BP4_Moderate      0.183           1.825          66.587  36.490         4.33
+        REVEL      BP4_Strong      0.016           0.021           6.681 320.206        18.70
+        REVEL BP4_Very_strong      0.003           0.000           0.262     inf       350.00
+AlphaMissense  PP3_Supporting      0.792          72.056           3.033  23.755         2.08
+AlphaMissense    PP3_Moderate      0.906          60.845           1.724  35.299         4.33
+AlphaMissense      PP3_Strong      0.990          32.208           0.352  91.598        18.70
+AlphaMissense  BP4_Supporting      0.169           4.213          78.860  18.718         2.08
+AlphaMissense    BP4_Moderate      0.099           1.401          60.137  42.921         4.33
+  variants: 187,155 (100.0%)
+  same evidence: 88,446 (47.3%)
+  different evidence: 98,709 (52.7%)
+  opposite direction (PP3 vs BP4): 2,338 (1.2%)
+  evidence from one predictor only: 42,240 (22.6%)
+  same direction, different strength: 54,131 (28.9%)
+    predictor  P/LP with PP3 (any) %  P/LP with PP3_Moderate or stronger %  B/LB with BP4 (any) %  B/LB with PP3 (misleading) n  B/LB with PP3_Strong (misleading) n  P/LP with BP4 (misleading) n  no evidence n
+        REVEL                  80.71                                 68.04                  80.87                          4372                                  216                          2567          28962
+AlphaMissense                  72.06                                 60.85                  78.86                          3787                                  439                          2625          37392
+  opposite-direction variants: AlphaMissense right in 1,078, REVEL right in 1,260
+  genes with >= 10 P/LP and >= 10 B/LB variants: 596
+    predictor      criterion  threshold  genes  genes, upper 95% bound of LR below required  genes, upper bound below 2.08 (not even supporting)  genes, upper bound below 1 (wrong direction)  genes where >=10% of B/LB meet PP3_Strong  genes where >=25% of B/LB meet PP3_Strong  B/LB meeting PP3_Strong in these genes  of which in the 10 genes with most  pooled LR in these genes
+        REVEL     PP3_Strong      0.932    596                                           24                                                    0                                             0                                        7.0                                        0.0                                   124.0                                43.0                 98.006539
+        REVEL PP3_Supporting      0.644    596                                            1                                                    1                                             0                                        NaN                                        NaN                                     NaN                                 NaN                 11.184594
+        REVEL BP4_Supporting      0.290    596                                            3                                                    3                                             0                                        NaN                                        NaN                                     NaN                                 NaN                 23.707517
+AlphaMissense     PP3_Strong      0.990    596                                           28                                                    0                                             0                                       12.0                                        0.0                                   233.0                                74.0                 51.057349
+AlphaMissense PP3_Supporting      0.792    596                                            1                                                    1                                             0                                        NaN                                        NaN                                     NaN                                 NaN                 13.804889
+AlphaMissense BP4_Supporting      0.169    596                                            0                                                    0                                             0                                        NaN                                        NaN                                     NaN                                 NaN                 22.186264
+
+=== B. Equal-gene AUROC sensitivity
+                                 design  genes        leader  P(leader first)  AlphaMissense  REVEL  AlphaMissense - REVEL AlphaMissense - REVEL 95% CI  rank AlphaMissense  rank REVEL  rank CADD  rank SIFT  rank PolyPhen-2
+all genes with both classes (reference)   3732 AlphaMissense              1.0         0.9360 0.9246                 0.0115           +0.0073 to +0.0159                   1           2          3          5                4
+                           >=5 variants   3332 AlphaMissense              1.0         0.9367 0.9261                 0.0106           +0.0066 to +0.0145                   1           2          3          5                4
+                          >=10 variants   2517 AlphaMissense              1.0         0.9331 0.9253                 0.0077           +0.0039 to +0.0115                   1           2          3          5                4
+                          >=20 variants   1487 AlphaMissense              1.0         0.9367 0.9263                 0.0104           +0.0064 to +0.0143                   1           2          3          5                4
+                          >=2 per class   2630 AlphaMissense              1.0         0.9429 0.9329                 0.0101           +0.0067 to +0.0133                   1           2          3          4                5
+                          >=5 per class   1293 AlphaMissense              1.0         0.9484 0.9400                 0.0083           +0.0053 to +0.0113                   1           2          3          5                4
+   precision-weighted (1/null variance)   3732 AlphaMissense              1.0         0.9490 0.9391                 0.0098           +0.0075 to +0.0120                   1           2          3          4                5
+    pair-weighted (= within-gene AUROC)   3732 AlphaMissense              1.0         0.9537 0.9418                 0.0119           +0.0058 to +0.0193                   1           2          3          4                5
+                                 design  genes   leader  P(leader first)  ClinPred  MetaRNN  ClinPred - MetaRNN ClinPred - MetaRNN 95% CI
+all genes with both classes (reference)   3600 ClinPred              1.0    0.9776   0.9721              0.0055        +0.0034 to +0.0078
+                           >=5 variants   3212 ClinPred              1.0    0.9763   0.9727              0.0036        +0.0019 to +0.0055
+                          >=10 variants   2416 ClinPred              1.0    0.9739   0.9697              0.0042        +0.0023 to +0.0065
+                          >=20 variants   1425 ClinPred              1.0    0.9713   0.9667              0.0046        +0.0026 to +0.0066
+                          >=2 per class   2544 ClinPred              1.0    0.9765   0.9734              0.0031        +0.0015 to +0.0046
+                          >=5 per class   1249 ClinPred              1.0    0.9760   0.9733              0.0028        +0.0013 to +0.0042
+   precision-weighted (1/null variance)   3600 ClinPred              1.0    0.9738   0.9707              0.0031        +0.0017 to +0.0043
+    pair-weighted (= within-gene AUROC)   3600 ClinPred              0.9    0.9695   0.9669              0.0026        -0.0009 to +0.0059
+  five-predictor eligible genes: 3,732; with 2-4 variants: 400; with exactly one P/LP and one B/LB: 95
+
+=== C. Weighting diagnostic, leave-one-out gene means
+                                                          0         1
+predictor                                     AlphaMissense     REVEL
+between-gene variance share (raw, all genes)       0.499888  0.672823
+raw share, genes with >=2 variants                 0.495874  0.669988
+intraclass correlation (size-corrected)            0.460892  0.647361
+gene mean only, in-sample                          0.918895   0.91445
+gene mean only, leave-one-out                       0.90474  0.903876
+deviation only, in-sample                          0.805478  0.801152
+deviation only, leave-one-out                      0.806394  0.801659
+LOO best w                                             0.55       0.8
+LOO pooled AUROC at best w                          0.97059  0.968872
+pooled AUROC at w=1                                0.960003  0.967292
+
+=== D. leader within each unit: see Table S3 (REVEL 9/9 pooled; AlphaMissense 6/9 equal-gene, REVEL 3/9 equal-gene with differences <= 0.0011) -- reported from the frozen grid, not recomputed here
+
+=== E. Training-set overlap (twelve-predictor layer)
+  VARITY training variants (VARITY_R differs from VARITY_R_LOO): 45,692 (26.1%); first in ClinVar after 2023-09-22: 65,985
+  twelve-predictor layer: n=175,148; pooled leader ['MetaRNN'] (0.9855); equal-gene leader ['ClinPred'] (0.9776)
+     MetaRNN 0.9855/0.9721; ClinPred 0.9822/0.9776; BayesDel 0.9819/0.9674; REVEL 0.9666/0.9250; VARITY_R 0.9648/0.9287; AlphaMissense 0.9596/0.9364; MutPred2 0.9550/0.9189; ESM1b 0.9255/0.8862; CADD 0.9223/0.9017; SIFT 0.9078/0.8851; PolyPhen-2 0.9030/0.8859; PrimateAI 0.8772/0.8582
+  VARITY leave-one-out scores: n=175,148; pooled leader ['MetaRNN'] (0.9855); equal-gene leader ['ClinPred'] (0.9776)
+     MetaRNN 0.9855/0.9721; ClinPred 0.9822/0.9776; BayesDel 0.9819/0.9674; REVEL 0.9666/0.9250; VARITY_LOO 0.9629/0.9234; AlphaMissense 0.9596/0.9364; MutPred2 0.9550/0.9189; ESM1b 0.9255/0.8862; CADD 0.9223/0.9017; SIFT 0.9078/0.8851; PolyPhen-2 0.9030/0.8859; PrimateAI 0.8772/0.8582
+  excluding VARITY training variants: n=129,456; pooled leader ['MetaRNN'] (0.9817); equal-gene leader ['ClinPred'] (0.9714)
+     MetaRNN 0.9817/0.9640; ClinPred 0.9814/0.9714; BayesDel 0.9779/0.9608; VARITY_R 0.9624/0.9279; REVEL 0.9618/0.9214; AlphaMissense 0.9608/0.9403; MutPred2 0.9576/0.9205; ESM1b 0.9302/0.8946; CADD 0.9268/0.9072; SIFT 0.9123/0.8924; PolyPhen-2 0.9079/0.8916; PrimateAI 0.8868/0.8659
+  first in ClinVar after 2023-09-22: n=65,985; pooled leader ['MetaRNN'] (0.9877); equal-gene leader ['ClinPred'] (0.9723)
+     MetaRNN 0.9877/0.9639; BayesDel 0.9862/0.9657; ClinPred 0.9856/0.9723; REVEL 0.9778/0.9420; VARITY_R 0.9759/0.9488; MutPred2 0.9709/0.9405; AlphaMissense 0.9697/0.9532; CADD 0.9446/0.9249; ESM1b 0.9433/0.9145; PolyPhen-2 0.9333/0.9129; SIFT 0.9319/0.9160; PrimateAI 0.9023/0.8850
+  after 2023-09-22 and not VARITY training: n=61,668; pooled leader ['MetaRNN'] (0.9858); equal-gene leader ['ClinPred'] (0.9707)
+     MetaRNN 0.9858/0.9615; ClinPred 0.9851/0.9707; BayesDel 0.9843/0.9638; REVEL 0.9744/0.9406; VARITY_R 0.9742/0.9479; MutPred2 0.9703/0.9390; AlphaMissense 0.9695/0.9519; CADD 0.9471/0.9239; ESM1b 0.9442/0.9133; PolyPhen-2 0.9338/0.9128; SIFT 0.9334/0.9141; PrimateAI 0.9086/0.8871
+
+written: tables/TableS15-S18 and c18_output.txt
